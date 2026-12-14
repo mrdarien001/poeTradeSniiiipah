@@ -1,7 +1,6 @@
 window.POE_TRADE_SNIPER_RUNNING = true;
 
 async function goToHideout(token) {
-  console.log(`using token=${token}`);
   const res = await fetch('/api/trade/whisper', {
     headers: {
       'content-type': 'application/json',
