@@ -1,12 +1,24 @@
 window.POE_TRADE_SNIPER_RUNNING = true;
 
 async function goToHideout(token) {
-  const res = await fetch('/api/trade/whisper', {
+  const referrer = window.location.href;
+
+  const url = (() => {
+    // old trade site
+    if (referrer.includes('pathofexile.com')) {
+      return '/api/trade2/whisper';
+    }
+
+    // new trade site
+    return '/api/trade/whisper';
+  })();
+
+  const res = await fetch(url, {
     headers: {
       'content-type': 'application/json',
       'x-requested-with': 'XMLHttpRequest',
     },
-    referrer: window.location.href,
+    referrer,
     body: JSON.stringify({ token }),
     method: 'POST',
     mode: 'cors',
@@ -34,7 +46,7 @@ async function goToHideout(token) {
  * @param {string} url
  */
 function checkIfLiveSearchUrl(url) {
-  return url.includes('trade/fetch');
+  return url.includes('trade/fetch') || url.includes('trade2/fetch');
 }
 
 let hideoutFlag = true;
