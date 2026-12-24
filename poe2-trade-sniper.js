@@ -78,7 +78,7 @@ window.fetch = async (...args) => {
       }
     } catch (error) {
       console.error(
-        'Failed to snipe. another damn bot won. resetting hideoutFlag',
+        `@${new Date().toLocaleTimeString()} Failed to snipe. another damn bot won. resetting hideoutFlag`,
         error.message,
       );
       hideoutFlag = true;
