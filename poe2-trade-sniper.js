@@ -35,10 +35,6 @@ async function goToHideout(token) {
   } catch (error) {
     console.error(error);
   }
-
-  if (!resData.success) {
-    throw new Error('Not success travel to hideout');
-  }
 }
 
 /**
